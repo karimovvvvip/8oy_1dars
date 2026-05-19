@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Bosh sahifa{% endblock %}
+
+{% block content %}
+<!-- BARCHA DARSLAR -->
+<div class="card">
+    <h2>📚 Barcha darslar</h2>
+    {% for course in courses %}
+    <div style="border-bottom: 1px solid #ddd; padding: 1rem 0;">
+        <h3>{{ course.name }}</h3>
+        <p>{{ course.description }}</p>
+        <p>📅 Yaratilgan: {{ course.created_at|date:"d.m.Y" }}</p>
+        <p>👥 O'quvchilar soni: {{ course.students.all.count }}</p>
+        <a href="/course/{{ course.id }}/" class="btn">📖 O'quvchilarni ko'rish</a>
+    </div>
+    {% empty %}
+    <p>Hozircha hech qanday dars mavjud emas.</p>
+    {% endfor %}
+</div>
+
+<!-- BARCHA O'QUVCHILAR -->
+<div class="card">
+    <h2>👨‍🎓 Barcha o'quvchilar</h2>
+    {% if students %}
+    <table>
+        <thead>
+            <tr>
+                <th>Ism</th>
+                <th>Familiya</th>
+                <th>Telefon</th>
+                <th>Darsi</th>
+                <th>Amallar</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.first_name }}</td>
+                <td>{{ student.last_name|default:"-" }}</td>
+                <td>{{ student.number|default:"-" }}</td>
+                <td>{{ student.course.name }}</td>
+                <td>
+                    <a href="/student/{{ student.id }}/" class="btn" style="padding: 0.3rem 0.6rem;">🔍 Batafsil</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Hozircha hech qanday o'quvchi mavjud emas.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ course.name }} - o'quvchilar{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>📖 {{ course.name }}</h2>
+    <p><strong>📝 Tavsif:</strong> {{ course.description }}</p>
+    <p><strong>👥 O'quvchilar soni:</strong> {{ students|length }}</p>
+    <hr>
+
+    <h3>👨‍🎓 O'quvchilar ro'yxati</h3>
+
+    {% if students %}
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Ism</th>
+                <th>Familiya</th>
+                <th>Telefon</th>
+                <th>Amallar</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ student.first_name }}</td>
+                <td>{{ student.last_name|default:"-" }}</td>
+                <td>{{ student.number|default:"-" }}</td>
+                <td>
+                    <a href="/student/{{ student.id }}/" class="btn" style="padding: 0.3rem 0.6rem;">🔍 Ko'rish</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Bu darsda hozircha o'quvchilar yo'q.</p>
+    {% endif %}
+
+    <div style="margin-top: 1rem;">
+        <a href="/" class="btn">⬅ Orqaga</a>
+    </div>
+</div>
+{% endblock %}

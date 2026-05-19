@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ student.first_name }} {{ student.last_name }} - ma'lumot{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>👨‍🎓 O'quvchi ma'lumotlari</h2>
+
+    <table style="margin-top: 1rem;">
+        <tr>
+            <th style="width: 150px;">Ismi</th>
+            <td>{{ student.first_name }}</td>
+        </tr>
+        <tr>
+            <th>Familiyasi</th>
+            <td>{{ student.last_name|default:"Ko'rsatilmagan" }}</td>
+        </tr>
+        <tr>
+            <th>Telefon raqami</th>
+            <td>{{ student.number|default:"Ko'rsatilmagan" }}</td>
+        </tr>
+        <tr>
+            <th>O'qiyotgan darsi</th>
+            <td>
+                <a href="/course/{{ student.course.id }}/">
+                    {{ student.course.name }}
+                </a>
+            </td>
+        </tr>
+        <tr>
+            <th>Dars tavsifi</th>
+            <td>{{ student.course.description }}</td>
+        </tr>
+        <tr>
+            <th>Dars yaratilgan</th>
+            <td>{{ student.course.created_at|date:"d.m.Y H:i" }}</td>
+        </tr>
+    </table>
+    <a href="{% url 'update_student' student.id %}">
+        Update
+    </a>
+
+    <div style="margin-top: 1rem; display: flex; gap: 1rem;">
+        <a href="/" class="btn">🏠 Bosh sahifa</a>
+        <a href="/course/{{ student.course.id }}/" class="btn">📖 Dars o'quvchilari</a>
+    </div>
+</div>
+{% endblock %}
